@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111714">
+  <meta name="description" content="PERFORM — prywatny dziennik treningów, planów i progresu.">
+  <title>PERFORM · Personal Training Manager</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><div class="brand-mark">P<span>.</span></div><div><strong>PERFORM</strong><small>PERSONAL TRAINING MANAGER</small></div></div><div class="top-actions"><span id="cloud" class="cloud" role="status">Łączenie…</span><button class="icon-btn" id="sync" title="Odśwież dane" aria-label="Odśwież dane">↻</button></div></header>
+  <div class="shell">
+    <aside class="sidebar"><div class="nav-heading">TRENING</div><nav id="sideNav" aria-label="Nawigacja główna"></nav><div class="sidebar-footer">TWÓJ PLAN. TWÓJ PROGRES.<br><span>PERFORM 1.0 · CLOUD</span></div></aside>
+    <main id="main"><div class="loading"><div class="spinner"></div><h2>Łączymy z Twoją chmurą</h2><p>Treningi i pomiary będą zapisywane w Supabase.</p></div></main>
+  </div>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Menu mobilne"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
