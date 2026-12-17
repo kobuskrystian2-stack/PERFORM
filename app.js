@@ -116,7 +116,7 @@ async function saveSauna(v,workoutId=""){
  if(existing)await update("recovery",existing.id,{metrics});else await insert("recovery",{day,metrics});
 }
 
-function isTimedExercise(e){let meta=row("exercises").find(x=>x.id===e.exercise_id);let metrics=meta?.metrics||[];return metrics.some(x=>/^(czas|czas\\s*\\(s\\)|czas w sekundach|sekundy|time|duration|czas\\s*\\(sek\\))$/i.test(String(x).trim()))||/^deska(?:\\b|$)/i.test(String(e.name||meta?.name||"").trim())}
+function isTimedExercise(e){let meta=row("exercises").find(x=>x.id===e.exercise_id);let metrics=meta?.metrics||[];return metrics.some(x=>/^(czas|czas\s*\(s\)|czas w sekundach|sekundy|time|duration|czas\s*\(sek\))$/i.test(String(x).trim()))||/^deska(?:\b|$)/i.test(String(e.name||meta?.name||"").trim())}
 function choices(){return row("exercises").filter(x=>!x.archived&&!isSaunaName(x.name)).slice().reverse().map(x=>[x.id,x.name])}
 function scheduleForm(x){let picked=x?.exercises||[];return '<form data-form="schedule" data-id="'+(x?.id||"")+'"><hr class="divider"><h3>'+(x?"Edytowanie tylko tej daty":"Nowa sesja")+'</h3><div class="form-grid">'+field("day","Data","date",x?.day||S.day,"required")+field("name","Nazwa treningu","text",x?.name||"Trening","required")+
 sel("template_id","Wczytaj szablon (opcjonalnie)",[["","Nie wybieraj"],...row("templates").map(t=>[t.id,t.name])],x?.template_id||"")+
